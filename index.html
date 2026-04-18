@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>MCQ Test App</title>
+  <style>
+    body { font-family: Arial; background:#f4f4f4; padding:10px; margin:0; }
+    .container { max-width:700px; margin:auto; background:#fff; padding:15px; border-radius:10px; }
+    .question { font-size:18px; margin-bottom:10px; }
+    .option { margin:5px 0; padding:8px; border-radius:5px; }
+    .correct { background-color: #c8f7c5; }
+    .wrong { background-color: #f7c5c5; }
+    .message { margin-top:20px; font-size:18px; font-weight:bold; text-align:center; }
+    button { padding:10px 15px; margin-top:10px; cursor:pointer; width:100%; }
+
+    /* Mobile responsive */
+    @media (max-width: 600px) {
+      .container { padding:10px; }
+      .question { font-size:16px; }
+      .option { font-size:15px; }
+      button { font-size:16px; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <h2>MCQ Test</h2>
+
+  <div id="quiz"></div>
+  <button onclick="nextQuestion()">Next</button>
+  <h3 id="result"></h3>
+  <div id="message" class="message"></div>
+</div>
+
+<script>
+let questions = [
+  { question: "भारत का पहला National Park कौन सा है?", options: ["Kaziranga National Park","Jim Corbett National Park","Gir National Park","Kanha National Park"], answer: "Jim Corbett National Park" },
+  { question: "Kaziranga National Park किसके लिए प्रसिद्ध है?", options: ["Tiger","Lion","One-horned Rhino","Elephant"], answer: "One-horned Rhino" },
+  { question: "Gir National Park किसके लिए famous है?", options: ["Tiger","Lion","Rhino","Deer"], answer: "Lion" },
+  { question: "Sundarbans National Park कहाँ स्थित है?", options: ["Odisha","West Bengal","Assam","Bihar"], answer: "West Bengal" },
+  { question: "Ranthambore National Park किस राज्य में है?", options: ["Gujarat","Rajasthan","MP","UP"], answer: "Rajasthan" },
+  { question: "Kanha National Park किसके लिए प्रसिद्ध है?", options: ["Lion","Tiger","Rhino","Elephant"], answer: "Tiger" },
+  { question: "Bandipur National Park कहाँ स्थित है?", options: ["Kerala","Karnataka","Tamil Nadu","Goa"], answer: "Karnataka" },
+  { question: "Periyar National Park किसके लिए famous है?", options: ["Elephant","Lion","Tiger","Rhino"], answer: "Elephant" },
+  { question: "Hemis National Park किसके लिए प्रसिद्ध है?", options: ["Snow Leopard","Tiger","Lion","Rhino"], answer: "Snow Leopard" },
+  { question: "Project Tiger कब शुरू हुआ था?", options: ["1960","1973","1985","1995"], answer: "1973" },
+
+  { question: "भारत का सबसे बड़ा National Park कौन सा है?", options: ["Hemis National Park","Kaziranga National Park","Gir National Park","Kanha National Park"], answer: "Hemis National Park" },
+  { question: "Keoladeo National Park किसके लिए प्रसिद्ध है?", options: ["Tiger","Birds","Lion","Elephant"], answer: "Birds" },
+  { question: "Sundarbans National Park किस प्रकार का वन है?", options: ["Desert","Mangrove","Grassland","Mountain"], answer: "Mangrove" },
+  { question: "Kaziranga National Park किस नदी के किनारे है?", options: ["Ganga","Brahmaputra","Yamuna","Godavari"], answer: "Brahmaputra" },
+  { question: "Gir National Park में कौन सा शेर पाया जाता है?", options: ["African Lion","Asiatic Lion","White Lion","Desert Lion"], answer: "Asiatic Lion" },
+  { question: "Periyar National Park किस टाइप का park है?", options: ["Marine","Wildlife + Lake","Desert","Mountain"], answer: "Wildlife + Lake" },
+  { question: "Bandipur National Park किस project से जुड़ा है?", options: ["Project Lion","Project Tiger","Project Elephant","Project Rhino"], answer: "Project Tiger" },
+  { question: "Kanha National Park किस किताब से जुड़ा है?", options: ["Jungle Book","Discovery of India","Wings of Fire","Gitanjali"], answer: "Jungle Book" },
+  { question: "Ranthambore National Park किसके लिए famous है?", options: ["Lion","Tiger","Rhino","Elephant"], answer: "Tiger" },
+  { question: "Hemis National Park कहाँ स्थित है?", options: ["Himachal","Ladakh","J&K","Uttarakhand"], answer: "Ladakh" }
+];
+
+let current = 0;
+let score = 0;
+
+function showQuestion() {
+  document.getElementById('message').innerText = "";
+
+  if (current >= questions.length) {
+    document.getElementById('quiz').innerHTML = '';
+    document.getElementById('result').innerText = "Your Score: " + score + "/" + questions.length;
+    return;
+  }
+
+  let q = questions[current];
+  let html = `<div class='question'>${q.question}</div>`;
+  q.options.forEach(opt => {
+    html += `<div class='option'><input type='radio' name='opt' value='${opt}' onclick='checkAnswer(this)'> ${opt}</div>`;
+  });
+  document.getElementById('quiz').innerHTML = html;
+}
+
+function checkAnswer(selectedOption){
+  let options = document.querySelectorAll('.option');
+  let correctAnswer = questions[current].answer;
+
+  options.forEach(optDiv => {
+    let text = optDiv.innerText.trim();
+    if(text === correctAnswer){
+      optDiv.classList.add('correct');
+    }
+  });
+
+  if(selectedOption.value !== correctAnswer){
+    selectedOption.parentElement.classList.add('wrong');
+    document.getElementById('message').innerText = "Neelam samjdar tum ban skti ho 😅";
+  } else {
+    score++;
+    document.getElementById('message').innerText = "Neelam samjdar to ho tum 😎";
+  }
+}
+
+function nextQuestion() {
+  current++;
+  showQuestion();
+}
+
+showQuestion();
+</script>
+
+</body>
+</html>
